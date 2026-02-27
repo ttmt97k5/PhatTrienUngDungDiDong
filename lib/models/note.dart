@@ -1,0 +1,39 @@
+import 'dart:convert';
+
+class Note {
+  String id;
+  String title;
+  String content;
+  DateTime createdAt;
+
+  Note({
+    required this.id,
+    required this.title,
+    required this.content,
+    required this.createdAt,
+  });
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'title': title,
+      'content': content,
+      'createdAt': createdAt.toIso8601String(),
+    };
+  }
+
+  factory Note.fromJson(Map<String, dynamic> json) {
+    return Note(
+      id: json['id'],
+      title: json['title'],
+      content: json['content'],
+      createdAt: DateTime.parse(json['createdAt']),
+    );
+  }
+
+  static String encode(List<Note> notes) =>
+      jsonEncode(notes.map((e) => e.toJson()).toList());
+
+  static List<Note> decode(String notes) =>
+      (jsonDecode(notes) as List).map((e) => Note.fromJson(e)).toList();
+}
